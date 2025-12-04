@@ -1,0 +1,342 @@
+zabbix_export:
+  version: '6.0'
+  date: '2025-12-04T00:00:00Z'
+  groups:
+    - uuid: 53945c781f1a4d299e8a723223030239
+      name: 'Templates/Network'
+  templates:
+    - uuid: 6f3879940123456789ab0123456789ab
+      template: 'Template FortiMail SNMP'
+      name: 'FortiMail Email Security Appliance SNMP'
+      description: 'Monitoring template for Fortinet FortiMail email security appliances via SNMP. Validated against FortiMail MIB and MIB-2 standards.'
+      groups:
+        - name: 'Templates/Network'
+      items:
+        # --- Standard MIB-2 System Information ---
+        - uuid: 7a8b9c0d1e2f4a3b8c4d5e6f7a8b9c0d
+          name: 'System Description'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.2.1.1.1.0'
+          key: 'system.descr'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'System description string'
+
+        - uuid: 8b9c0d1e2f3a4b4c8d5e6f7a8b9c0d1e
+          name: 'System Object ID'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.2.1.1.2.0'
+          key: 'system.objectid'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'Enterprise OID identifying device type'
+
+        - uuid: 9c0d1e2f3a4b4c5d8e6f7a8b9c0d1e2f
+          name: 'System Uptime'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.2.1.1.3.0'
+          key: 'system.uptime'
+          delay: '60'
+          history: '30d'
+          trends: '365d'
+          value_type: UNSIGNED
+          units: 'uptime'
+          description: 'Time since last reboot'
+          triggers:
+            - uuid: a0b1c2d3e4f5406081718292a3b4c5d6
+              expression: 'last(/Template FortiMail SNMP/system.uptime)<600'
+              name: 'FortiMail has been rebooted'
+              priority: WARNING
+              description: 'Uptime is less than 10 minutes.'
+
+        - uuid: b1c2d3e4f5a6407092829303b4c5d6e7
+          name: 'System Name'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.2.1.1.5.0'
+          key: 'system.name'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'Configured system hostname'
+
+        - uuid: c2d3e4f5a6b7408093930414c5d6e7f8
+          name: 'System Location'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.2.1.1.6.0'
+          key: 'system.location'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'Physical location of the device'
+
+        - uuid: d3e4f5a6b7c8409094041525d6e7f809
+          name: 'System Contact'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.2.1.1.4.0'
+          key: 'system.contact'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'Administrative contact information'
+
+        # --- FortiMail Specific Metrics ---
+        
+        - uuid: e4f5a6b7c8d940a095152636e7f8091a
+          name: 'FortiMail Model'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.1.1.0'
+          key: 'fortimail.model'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'FortiMail model number (fmlSysModel)'
+
+        - uuid: f5a6b7c8d9e040b096263747f8091a2b
+          name: 'FortiMail Serial Number'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.1.2.0'
+          key: 'fortimail.serial'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'FortiMail unit serial number (fmlSysSerial)'
+
+        - uuid: 06b7c8d9e0f140c097374858091a2b3c
+          name: 'FortiMail Firmware Version'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.1.3.0'
+          key: 'fortimail.version'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: CHAR
+          description: 'Firmware version currently running (fmlSysVersion)'
+
+        - uuid: 17c8d9e0f1a240d0984859691a2b3c4d
+          name: 'FortiMail Operation Mode'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.1.5.0'
+          key: 'fortimail.opmode'
+          delay: '3600'
+          history: '7d'
+          trends: '0'
+          value_type: UNSIGNED
+          valuemap:
+            name: 'FortiMail Operation Mode'
+          description: 'Operation mode (Gateway, Transparent, Server)'
+
+        - uuid: 28d9e0f1a2b340e09959607a2b3c4d5e
+          name: 'CPU Usage'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.2.1.0'
+          key: 'fortimail.cpu.usage'
+          delay: '60'
+          history: '30d'
+          trends: '365d'
+          value_type: UNSIGNED
+          units: '%'
+          description: 'Current CPU utilization percentage'
+          triggers:
+            - uuid: 39e0f1a2b3c440f08a60718b3c4d5e6f
+              expression: 'min(/Template FortiMail SNMP/fortimail.cpu.usage,5m)>{$FORTIMAIL.CPU.CRIT}'
+              name: 'High CPU utilization (Critical)'
+              priority: HIGH
+              description: 'CPU utilization is above {$FORTIMAIL.CPU.CRIT}% for 5 minutes.'
+            - uuid: 4af1a2b3c4d541008b71829c4d5e6f70
+              expression: 'min(/Template FortiMail SNMP/fortimail.cpu.usage,5m)>{$FORTIMAIL.CPU.WARN}'
+              name: 'High CPU utilization (Warning)'
+              priority: WARNING
+              description: 'CPU utilization is above {$FORTIMAIL.CPU.WARN}% for 5 minutes.'
+
+        - uuid: 5bf2a3b4c5e641108c8293ad5e6f7081
+          name: 'Memory Usage'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.2.2.0'
+          key: 'fortimail.mem.usage'
+          delay: '60'
+          history: '30d'
+          trends: '365d'
+          value_type: UNSIGNED
+          units: '%'
+          description: 'Current memory utilization percentage'
+          triggers:
+            - uuid: 6c03b4c5d6f741208d93a4be6f708192
+              expression: 'min(/Template FortiMail SNMP/fortimail.mem.usage,5m)>{$FORTIMAIL.MEM.CRIT}'
+              name: 'High Memory utilization (Critical)'
+              priority: HIGH
+              description: 'Memory utilization is above {$FORTIMAIL.MEM.CRIT}%'
+
+        - uuid: 7d14c5d6e7f841308ea4b5cf708192a3
+          name: 'IP Session Count'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.2.5.0'
+          key: 'fortimail.session.count'
+          delay: '60'
+          history: '30d'
+          trends: '365d'
+          value_type: UNSIGNED
+          description: 'Current number of active IP sessions'
+
+        # --- Mail Queue Metrics ---
+        - uuid: 8e25d6e7f80941408fb5c6d08192a3b4
+          name: 'FortiMail Deferred Mail Queue'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.4.1.12356.105.1.3.1.0'
+          key: 'fortimail.queue.deferred'
+          delay: '300'
+          history: '30d'
+          trends: '365d'
+          value_type: UNSIGNED
+          description: 'The current number of deferred email messages. A high number indicates delivery issues.'
+          triggers:
+            - uuid: 9f36e7f8091a415090c6d7e192a3b4c5
+              expression: 'min(/Template FortiMail SNMP/fortimail.queue.deferred,15m)>{$FORTIMAIL.QUEUE.WARN}'
+              name: 'High number of deferred emails in queue'
+              priority: WARNING
+              description: 'The deferred mail queue has been above {$FORTIMAIL.QUEUE.WARN} for 15 minutes.'
+
+        # --- TCP/IP Metrics ---
+        - uuid: a047f8091a2b416091d7e8f2a3b4c5d6
+          name: 'TCP Established Connections'
+          type: SNMP_AGENT
+          snmp_oid: '1.3.6.1.2.1.6.9.0'
+          key: 'tcp.established'
+          delay: '60'
+          history: '30d'
+          trends: '365d'
+          value_type: UNSIGNED
+          description: 'Number of currently established TCP connections'
+
+      discovery_rules:
+        # --- Network Interface Discovery ---
+        - uuid: b158091a2b3c417092e8f903b4c5d6e7
+          name: 'Network Interface Discovery'
+          type: SNMP_AGENT
+          snmp_oid: 'discovery[{#IFNAME},1.3.6.1.2.1.31.1.1.1.1]'
+          key: 'net.if.discovery'
+          delay: '3600'
+          description: 'Discovery of network interfaces using ifXTable'
+          item_prototypes:
+            - uuid: c2691a2b3c4d418093f90a14c5d6e7f8
+              name: 'Interface {#IFNAME}: Operational Status'
+              type: SNMP_AGENT
+              snmp_oid: '1.3.6.1.2.1.2.2.1.8.{#SNMPINDEX}'
+              key: 'net.if.status[{#IFNAME}]'
+              delay: '60'
+              history: '30d'
+              trends: '0'
+              value_type: UNSIGNED
+              valuemap:
+                name: 'IF-MIB::ifOperStatus'
+              description: 'Operational status of the interface'
+              trigger_prototypes:
+                - uuid: d37a2b3c4d5e4190940a1b25d6e7f809
+                  expression: 'last(/Template FortiMail SNMP/net.if.status[{#IFNAME}])<>1'
+                  name: 'Interface {#IFNAME} is down'
+                  priority: AVERAGE
+                  description: 'Interface is not in UP state.'
+
+            - uuid: e48b3c4d5e6f41a0951b2c36e7f8091a
+              name: 'Interface {#IFNAME}: Incoming Traffic'
+              type: SNMP_AGENT
+              snmp_oid: '1.3.6.1.2.1.2.2.1.10.{#SNMPINDEX}'
+              key: 'net.if.in[{#IFNAME}]'
+              delay: '60'
+              history: '30d'
+              trends: '365d'
+              value_type: UNSIGNED
+              units: 'bytes'
+              description: 'Incoming traffic in bytes'
+              preprocessing:
+                - type: CHANGE_PER_SECOND
+                  parameters: []
+
+            - uuid: f59c4d5e6f7a41b0962c3d47f8091a2b
+              name: 'Interface {#IFNAME}: Outgoing Traffic'
+              type: SNMP_AGENT
+              snmp_oid: '1.3.6.1.2.1.2.2.1.16.{#SNMPINDEX}'
+              key: 'net.if.out[{#IFNAME}]'
+              delay: '60'
+              history: '30d'
+              trends: '365d'
+              value_type: UNSIGNED
+              units: 'bytes'
+              description: 'Outgoing traffic in bytes'
+              preprocessing:
+                - type: CHANGE_PER_SECOND
+                  parameters: []
+
+        # --- IP Address Table Discovery ---
+        - uuid: 06ad5e6f7a8b41c0973d4e58091a2b3c
+          name: 'IP Address Discovery'
+          type: SNMP_AGENT
+          snmp_oid: 'discovery[{#IPADDR},1.3.6.1.2.1.4.20.1.1, {#IPMASK},1.3.6.1.2.1.4.20.1.3]'
+          key: 'net.ip.discovery'
+          delay: '3600'
+          description: 'Discovery of IP addresses assigned to interfaces'
+          item_prototypes:
+            - uuid: 17be6f7a8b9c41d0984e5f691a2b3c4d
+              name: 'IP Address {#IPADDR} Mask'
+              type: SNMP_AGENT
+              snmp_oid: '1.3.6.1.2.1.4.20.1.3.{#IPADDR}'
+              key: 'net.ip.mask[{#IPADDR}]'
+              delay: '3600'
+              history: '7d'
+              trends: '0'
+              value_type: CHAR
+              description: 'Subnet mask for IP {#IPADDR}'
+
+      valuemaps:
+        - uuid: 28cf7a8b9c0d41e0995f607a2b3c4d5e
+          name: 'FortiMail Operation Mode'
+          mappings:
+            - value: '0'
+              newvalue: 'Gateway'
+            - value: '1'
+              newvalue: 'Transparent'
+            - value: '2'
+              newvalue: 'Server'
+
+        - uuid: 39d08b9c0d1e41f08a60718b3c4d5e6f
+          name: 'IF-MIB::ifOperStatus'
+          mappings:
+            - value: '1'
+              newvalue: 'up'
+            - value: '2'
+              newvalue: 'down'
+            - value: '3'
+              newvalue: 'testing'
+            - value: '4'
+              newvalue: 'unknown'
+            - value: '5'
+              newvalue: 'dormant'
+            - value: '6'
+              newvalue: 'notPresent'
+            - value: '7'
+              newvalue: 'lowerLayerDown'
+
+      macros:
+        - macro: '{$SNMP_COMMUNITY}'
+          value: 'public'
+          description: 'SNMP community string for read-only access'
+        - macro: '{$FORTIMAIL.CPU.WARN}'
+          value: '75'
+          description: 'CPU usage warning threshold (%)'
+        - macro: '{$FORTIMAIL.CPU.CRIT}'
+          value: '90'
+          description: 'CPU usage critical threshold (%)'
+        - macro: '{$FORTIMAIL.MEM.CRIT}'
+          value: '90'
+          description: 'Memory usage critical threshold (%)'
+        - macro: '{$FORTIMAIL.QUEUE.WARN}'
+          value: '50'
+          description: 'Threshold for deferred mail queue warning trigger'
